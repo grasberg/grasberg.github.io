@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Workforce Blueprint | Bygg din AI-arbetsstyrka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #5849C2;
+            --secondary: #00D9A5;
+            --dark: #1A1A2E;
+            --light: #F8F9FE;
+            --text: #2D3748;
+            --text-light: #718096;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #2D1B69 100%);
+            color: white;
+            padding: 100px 0 120px;
+            text-align: center;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.3);
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: #B8A9FF;
+        }
+        
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #B8A9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 24px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 40px 0;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .stat-item h3 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-label {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 60px;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .problem-card {
+            background: var(--light);
+            padding: 32px;
+            border-radius: 16px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .problem-icon {
+            width: 48px;
+            height: 48px;
+            background: #FED7D7;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 24px;
+        }
+        
+        .problem-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .problem-card p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            padding: 100px 0;
+            background: var(--dark);
+            color: white;
+        }
+        
+        .solution-section .section-title {
+            color: white;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        @media (max-width: 900px) {
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .solution-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px 32px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .solution-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+        
+        .solution-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+        }
+        
+        .solution-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .solution-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+        }
+        
+        /* Blueprints Section */
+        .blueprints-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .blueprint-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+        
+        @media (max-width: 1100px) {
+            .blueprint-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .blueprint-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .blueprint-card {
+            background: var(--light);
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .blueprint-card:hover {
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .blueprint-emoji {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        .blueprint-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .blueprint-card p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+        
+        /* Pricing Section */
+        .pricing-section {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 900px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 64px rgba(0,0,0,0.12);
+        }
+        
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .pricing-card .price span {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        
+        .pricing-card .description {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .check-icon {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .btn-pricing {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        @media (max-width: 900px) {
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .testimonial-card {
+            background: var(--light);
+            padding: 32px;
+            border-radius: 20px;
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            color: var(--text);
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .testimonial-info h5 {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .testimonial-info p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        
+        /* Guarantee */
+        .guarantee-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #8B5CF6 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .guarantee-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .guarantee-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+        
+        .guarantee-content h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .guarantee-content p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--dark);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0F0F1A;
+            color: rgba(255,255,255,0.5);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        /* Email Form */
+        .email-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .email-input-group {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .email-input-group input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+        }
+        
+        .email-input-group input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        @media (max-width: 600px) {
+            .email-input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero-badge">🔥 847+ konsulter har redan börjat</span>
+            <h1>Bygg din AI-arbetsstyrka på 30 dagar</h1>
+            <p class="hero-subtitle">
+                Sluta göra allt själv. Låt AI-agenter jobba 24/7 så kan du fokusera på det som verkligen växer din business.
+            </p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary">
+                    Se priser →
+                </a>
+                <a href="#blueprints" class="btn btn-secondary">
+                    Vad ingår?
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>847+</h3>
+                    <p>Nöjda konsulter</p>
+                </div>
+                <div class="stat-item">
+                    <h3>40+</h3>
+                    <p>Timmar sparade/vecka</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3x</h3>
+                    <p>Fler klienter möjliga</p>
+                </div>
+                <div class="stat-item">
+                    <h3>30 dagar</h3>
+                    <p>Pengarna-tillbaka</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Problem -->
+    <section class="problem-section">
+        <div class="container">
+            <p class="section-label">Problemet</p>
+            <h2 class="section-title">Känner du igen dig?</h2>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <div>
+                        <h4>Du spenderar för många timmar på repetitive uppgifter</h4>
+                        <p>Email, datainmatning, rapporter... det tar längre tid än kundarbetet.</p>
+                    </div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <div>
+                        <h4>Du vill skala men har inte råd med anställda</h4>
+                        <p>En anställd kostar 50k+/månad. Du behöver en smartare lösning.</p>
+                    </div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🤖</div>
+                    <div>
+                        <h4>Du har provat AI tools men de levererar inte</h4>
+                        <p>ChatGPT är coolt men det är inte "personal.ai" som lovat.</p>
+                    </div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">❓</div>
+                    <div>
+                        <h4>Du vet att AI automation är framtiden</h4>
+                        <p>Men du vet inte var du ska börja eller hur du bygger det praktiskt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solution -->
+    <section class="solution-section">
+        <div class="container">
+            <p class="section-label">Lösningen</p>
+            <h2 class="section-title">Vad om du kunde ha en hel arbetsstyrka?</h2>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">🎯</div>
+                    <h3>5 Färdiga Blueprints</h3>
+                    <p>Kopiera och implementera våra beprövade agent-system på dagar, inte månader.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">⚡</div>
+                    <h3>50+ Templates</h3>
+                    <p>Kör igång direkt med prompts, workflows och integrationer.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">👥</div>
+                    <h3>Community + Coaching</h3>
+                    <p>Få support och lär av andra konsulter som redan bygger sin AI-styrka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Blueprints -->
+    <section class="blueprints-section" id="blueprints">
+        <div class="container">
+            <p class="section-label">Blueprint-paketet</p>
+            <h2 class="section-title">5 AI-agenter som jobbar för dig</h2>
+            
+            <div class="blueprint-grid">
+                <div class="blueprint-card">
+                    <div class="blueprint-emoji">💬</div>
+                    <h4>Customer Support</h4>
+                    <p>Automatisera FAQ, eskalering och ticket-hantering</p>
+                </div>
+                <div class="blueprint-card">
+                    <div class="blueprint-emoji">📧</div>
+                    <h4>Lead Generation</h4>
+                    <p>LinkedIn outreach, email research och lead scoring</p>
+                </div>
+                <div class="blueprint-card">
+                    <div class="blueprint-emoji">✍️</div>
+                    <h4>Content Creation</h4>
+                    <p>Blog posts, social media och nyhetsbrev</p>
+                </div>
+                <div class="blueprint-card">
+                    <div class="blueprint-emoji">📊</div>
+                    <h4>Bookkeeping</h4>
+                    <p>Kvittosanning, fakturor och ekonomirapporter</p>
+                </div>
+                <div class="blueprint-card">
+                    <div class="blueprint-emoji">🔬</div>
+                    <h4>Research</h4>
+                    <p>Marknadsanalys, konkurrenter och trender</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <p class="section-label">Prissättning</p>
+            <h2 class="section-title">Välj din nivå</h2>
+            
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$497 <span>USD</span></div>
+                    <p class="description">Perfekt för att komma igång</p>
+                    
+                    <ul class="pricing-features">
+                        <li><span class="check-icon">✓</span> 5 agent blueprints</li>
+                        <li><span class="check-icon">✓</span> Basic prompt templates</li>
+                        <li><span class="check-icon">✓</span> Community access (Discord)</li>
+                        <li><span class="check-icon">✓</span> 30 dag pengarna-tillbaka</li>
+                    </ul>
+                    
+                    <a href="https://buy.stripe.com/aFaeVd9pua58fIFfridby01" class="btn btn-secondary btn-pricing">
+                        Köp Starter
+                    </a>
+                </div>
+                
+                <!-- Professional -->
+                <div class="pricing-card featured">
+                    <span class="popular-badge">MEST POPULÄR</span>
+                    <h3>Professional</h3>
+                    <div class="price">$997 <span>USD</span></div>
+                    <p class="description">För konsulter som vill skala</p>
+                    
+                    <ul class="pricing-features">
+                        <li><span class="check-icon">✓</span> Allt i Starter</li>
+                        <li><span class="check-icon">✓</span> 10 avancerade blueprints</li>
+                        <li><span class="check-icon">✓</span> 50+ templates library</li>
+                        <li><span class="check-icon">✓</span> n8n workflow templates</li>
+                        <li><span class="check-icon">✓</span> 3 mån Group coaching</li>
+                        <li><span class="check-icon">✓</span> Certifiering</li>
+                    </ul>
+                    
+                    <a href="https://buy.stripe.com/00wcN58lqcdgaol2Ewdby02" class="btn btn-primary btn-pricing">
+                        Köp Professional
+                    </a>
+                </div>
+                
+                <!-- Agency -->
+                <div class="pricing-card">
+                    <h3>Agency</h3>
+                    <div class="price">$2,497 <span>USD</span></div>
+                    <p class="description">För att sälja AI-tjänster</p>
+                    
+                    <ul class="pricing-features">
+                        <li><span class="check-icon">✓</span> Allt i Professional</li>
+                        <li><span class="check-icon">✓</span> White-label rights</li>
+                        <li><span class="check-icon">✓</span> Priority support</li>
+                        <li><span class="check-icon">✓</span> Custom GPT guide</li>
+                        <li><span class="check-icon">✓</span> 1:1 onboarding call</li>
+                        <li><span class="check-icon">✓</span> 6 mån Mastermind</li>
+                    </ul>
+                    
+                    <a href="https://buy.stripe.com/6oUfZhfNSfps8gdbb2dby03" class="btn btn-secondary btn-pricing">
+                        Köp Agency
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <p class="section-label">Vad de säger</p>
+            <h2 class="section-title">Från konsulter som byggt sin AI-styrka</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "På 3 veckor hade jag 3 AI-agenter igång. Jag har nu kapacitet för 3x fler klienter utan att jobba mer."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ML</div>
+                        <div class="testimonial-info">
+                            <h5>Maria Lindqvist</h5>
+                            <p>Managementkonsult, Stockholm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Lead generation agenten genererar 15 kvalificerade leads varje vecka. Det tog mig 2 dagar att sätta upp."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JN</div>
+                        <div class="testimonial-info">
+                            <h5>Johan Nilsson</h5>
+                            <p>Tech-konsult, Göteborg</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "ROI på 400% efter första månaden. Säljer nu AI-implementation som tjänst för $5000+/projekt."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ES</div>
+                        <div class="testimonial-info">
+                            <h5>Erik Svensson</h5>
+                            <p>AI-consultant, Malmö</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Guarantee -->
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon">🛡️</div>
+                <h2>100% Pengarna-tillbaka-garanti</h2>
+                <p>
+                    Prova i 30 dagar. Om du inte är nöjd får du alla pengar tillbaka. 
+                    Inga frågor. Ingen risk.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Börja bygga din AI-arbetsstyrka idag</h2>
+            <p>Sluta procrastinera. Tiden att automatisera är nu.</p>
+            <a href="#pricing" class="btn btn-primary">
+                Välj ditt paket →
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 AI Agent Workforce Blueprint. Alla rättigheter reserverade.</p>
+        </div>
+    </footer>
+    
+    <!-- Payment Modal Script -->
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
